@@ -4,6 +4,9 @@ name: Documentation
 on:
   push:
     branches: [devel]
+    paths:
+      - "docs/**"
+      - "zensical.toml"
 
 permissions:
   contents: read
