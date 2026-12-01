@@ -1,0 +1,29 @@
+---
+- name: Koffan | Create Compose project directory
+  ansible.builtin.file:
+    path: "{{ koffan_compose_directory }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Koffan | Create persistent data directory
+  ansible.builtin.file:
+    path: "{{ koffan_data_directory }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Koffan | Copy Compose project file
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: "{{ koffan_compose_directory }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Koffan | Deploy Compose project
+  community.docker.docker_compose_v2:
+    project_src: "{{ koffan_compose_directory }}"
+    state: present

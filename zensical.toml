@@ -17,6 +17,7 @@ nav = [
   { "DNS" = "dns.md" },
   { "Secrets Management" = "secrets-management.md" },
   { "Stirling PDF" = "stirling-pdf.md" },
+  { "Koffan" = "koffan.md" },
   { "Tailscale" = "tailscale.md" },
 ]
 

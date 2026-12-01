@@ -1,0 +1,3 @@
+---
+koffan_compose_directory: /opt/compose/koffan
+koffan_data_directory: "{{ koffan_compose_directory }}/data"

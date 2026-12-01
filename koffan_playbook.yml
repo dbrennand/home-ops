@@ -1,0 +1,9 @@
+---
+- name: Deploy Koffan
+  hosts: pi01.net.dbren.uk
+  become: true
+  roles:
+    - role: geerlingguy.docker
+      vars:
+        docker_install_compose_plugin: true
+    - role: dbrennand.home_ops.koffan

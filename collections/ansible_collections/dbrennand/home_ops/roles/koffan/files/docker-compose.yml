@@ -1,0 +1,14 @@
+---
+services:
+  koffan:
+    container_name: koffan
+    image: ghcr.io/pansalut/koffan:v2.17.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080/tcp"
+    environment:
+      APP_ENV: "production"
+      DISABLE_AUTH: "true"
+      DB_PATH: "/data/shopping.db"
+    volumes:
+      - ./data:/data
