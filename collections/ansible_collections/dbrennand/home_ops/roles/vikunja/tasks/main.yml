@@ -1,0 +1,52 @@
+---
+- name: Vikunja | Ensure required Google OpenID settings are configured
+  ansible.builtin.assert:
+    that:
+      - vikunja_google_client_id | length > 0
+      - vikunja_google_client_secret | length > 0
+      - vikunja_service_secret | length > 0
+    fail_msg: "Set the Google OAuth client ID, client secret, and Vikunja service secret in 1Password."
+  no_log: true
+
+- name: Vikunja | Create Compose project directory
+  ansible.builtin.file:
+    path: "{{ vikunja_compose_directory }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Vikunja | Create writable data directories
+  ansible.builtin.file:
+    path: "{{ vikunja_data_directory }}/{{ item }}"
+    state: directory
+    owner: "1000"
+    group: "1000"
+    mode: "0750"
+  loop:
+    - db
+    - files
+
+- name: Vikunja | Template configuration
+  ansible.builtin.template:
+    src: config.yml.j2
+    dest: "{{ vikunja_compose_directory }}/config.yml"
+    owner: "1000"
+    group: "1000"
+    mode: "0600"
+  register: vikunja_configuration_result
+  no_log: true
+
+- name: Vikunja | Copy Compose project file
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: "{{ vikunja_compose_directory }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Vikunja | Deploy Compose project
+  community.docker.docker_compose_v2:
+    project_src: "{{ vikunja_compose_directory }}"
+    state: present
+    recreate: "{{ 'always' if vikunja_configuration_result.changed else 'auto' }}"

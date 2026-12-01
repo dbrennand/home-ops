@@ -24,7 +24,19 @@ are restricted to only read from a specific vault.
 The `pi01` item in the `Home-Ops` vault stores the site connector
 credentials consumed by [`pangolin_site_playbook.yml`](../pangolin_site_playbook.yml):
 
-| Field | Value |
-| --- | --- |
-| `PANGOLIN_SITE_ID` | Site ID from Pangolin |
+| Field                  | Value                     |
+| ---------------------- | ------------------------- |
+| `PANGOLIN_SITE_ID`     | Site ID from Pangolin     |
 | `PANGOLIN_SITE_SECRET` | Site secret from Pangolin |
+
+## Vikunja
+
+The `Vikunja` item in the `Home-Ops` vault stores the Google OpenID Connect
+credentials and Vikunja signing secret consumed by
+[`vikunja_playbook.yml`](../vikunja_playbook.yml):
+
+| Field                        | Value                                     |
+| ---------------------------- | ----------------------------------------- |
+| `GOOGLE_OAUTH_CLIENT_ID`     | Google OAuth client ID                    |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | Google OAuth client secret                |
+| `VIKUNJA_SERVICE_SECRET`     | Random secret used to sign Vikunja tokens |

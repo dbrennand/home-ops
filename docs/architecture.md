@@ -21,12 +21,14 @@ flowchart LR
         site["Pangolin site connector<br/>managed on pi01"]
         stirling["Stirling PDF<br/>127.0.0.1:8080"]
         koffan["Koffan<br/>127.0.0.1:8081"]
+        vikunja["Vikunja<br/>127.0.0.1:3456"]
 
         router --- pi01
         router --- pi02
         pi01 --> site
         site --> stirling
         site --> koffan
+        site --> vikunja
     end
 
     pi01 -->|DNS queries| nextdns["NextDNS<br/>45.90.28.138<br/>45.90.30.138"]
@@ -45,5 +47,5 @@ Raspberry Pi devices from outside the home network.
 The [Hetzner VPS](hetzner-vps.md) is the intended public host for
 [Pangolin](pangolin.md), which provides access to selected services on remote
 networks. The dotted connection shows the site tunnel managed by this
-repository. The `stirling.apps.dbren.uk` and `koffan.apps.dbren.uk` public
-resources route to their applications on `pi01`.
+repository. The `stirling.apps.dbren.uk`, `koffan.apps.dbren.uk`, and
+`tasks.apps.dbren.uk` public resources route to their applications on `pi01`.

@@ -1,0 +1,16 @@
+---
+- name: Deploy Vikunja
+  hosts: pi01.net.dbren.uk
+  become: true
+  vars:
+    vikunja_google_client_id: >-
+      {{ lookup('community.general.onepassword', 'Vikunja', field='GOOGLE_OAUTH_CLIENT_ID', vault='Home-Ops') }}
+    vikunja_google_client_secret: >-
+      {{ lookup('community.general.onepassword', 'Vikunja', field='GOOGLE_OAUTH_CLIENT_SECRET', vault='Home-Ops') }}
+    vikunja_service_secret: >-
+      {{ lookup('community.general.onepassword', 'Vikunja', field='VIKUNJA_SERVICE_SECRET', vault='Home-Ops') }}
+  roles:
+    - role: geerlingguy.docker
+      vars:
+        docker_install_compose_plugin: true
+    - role: dbrennand.home_ops.vikunja

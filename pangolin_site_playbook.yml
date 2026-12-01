@@ -63,6 +63,27 @@
                 timeout: 5
                 healthy-threshold: 2
                 unhealthy-threshold: 3
+        vikunja:
+          name: "Vikunja"
+          mode: http
+          full-domain: "tasks.apps.dbren.uk"
+          policy: uk-only
+          targets:
+            - hostname: "127.0.0.1"
+              port: 3456
+              method: http
+              healthcheck:
+                enabled: true
+                hostname: "127.0.0.1"
+                port: 3456
+                scheme: http
+                method: GET
+                path: /api/v1/info
+                status: 200
+                interval: 30
+                timeout: 5
+                healthy-threshold: 2
+                unhealthy-threshold: 3
   roles:
     - role: geerlingguy.docker
       vars:

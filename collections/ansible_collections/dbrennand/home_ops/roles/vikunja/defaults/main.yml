@@ -1,0 +1,7 @@
+---
+vikunja_compose_directory: /opt/compose/vikunja
+vikunja_data_directory: "{{ vikunja_compose_directory }}/data"
+vikunja_public_url: "https://tasks.apps.dbren.uk/"
+vikunja_google_client_id: ""
+vikunja_google_client_secret: ""
+vikunja_service_secret: ""

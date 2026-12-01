@@ -1,0 +1,18 @@
+# {{ ansible_managed }}
+---
+service:
+  publicurl: {{ vikunja_public_url | to_json }}
+  secret: {{ vikunja_service_secret | to_json }}
+  enableregistration: false
+auth:
+  local:
+    enabled: false
+  openid:
+    enabled: true
+    providers:
+      google:
+        name: "Google"
+        authurl: "https://accounts.google.com"
+        clientid: {{ vikunja_google_client_id | to_json }}
+        clientsecret: {{ vikunja_google_client_secret | to_json }}
+        scope: "openid profile email"

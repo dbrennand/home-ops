@@ -1,0 +1,12 @@
+---
+services:
+  vikunja:
+    container_name: vikunja
+    image: docker.io/vikunja/vikunja:2.8.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3456:3456/tcp"
+    volumes:
+      - ./config.yml:/app/vikunja/config.yml:ro
+      - ./data/db:/db
+      - ./data/files:/app/vikunja/files
