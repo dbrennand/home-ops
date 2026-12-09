@@ -5,7 +5,7 @@ roles:
 
 collections:
   - name: hetzner.hcloud
-    version: 7.2.0
+    version: 7.3.0
   - name: artis3n.tailscale
     version: 1.2.1
   - name: ansible.posix
