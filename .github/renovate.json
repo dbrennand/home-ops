@@ -7,6 +7,39 @@
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "internalChecksFilter": "strict",
+  "separateMajorMinor": false,
+  "packageRules": [
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchDatasources": [
+        "pypi"
+      ],
+      "groupName": "Python dependencies"
+    },
+    {
+      "matchDatasources": [
+        "galaxy-collection"
+      ],
+      "groupName": "Ansible Galaxy collections"
+    },
+    {
+      "matchDatasources": [
+        "galaxy"
+      ],
+      "groupName": "Ansible Galaxy roles"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "groupName": "Docker images"
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
