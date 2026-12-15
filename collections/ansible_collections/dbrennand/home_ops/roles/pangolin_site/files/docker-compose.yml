@@ -2,7 +2,7 @@
 services:
   pangolin-site:
     container_name: pangolin-site
-    image: docker.io/fosrl/pangolin-cli:0.23.0
+    image: docker.io/fosrl/pangolin-cli:0.24.0
     restart: unless-stopped
     command:
       - up
