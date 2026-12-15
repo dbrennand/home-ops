@@ -2,7 +2,7 @@
 services:
   koffan:
     container_name: koffan
-    image: ghcr.io/pansalut/koffan:v2.17.0
+    image: ghcr.io/pansalut/koffan:v2.20.0
     restart: unless-stopped
     ports:
       - "127.0.0.1:8081:8080/tcp"
