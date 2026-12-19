@@ -1,0 +1,63 @@
+---
+- name: Enable unattended upgrades on Ubuntu and Debian hosts
+  hosts: unattended_upgrades
+  become: true
+  tasks:
+    - name: Validate Debian OS family
+      ansible.builtin.assert:
+        that:
+          - ansible_facts["os_family"] == "Debian"
+        fail_msg: Unattended upgrades require a Debian-family host.
+
+    - name: Install unattended upgrades
+      ansible.builtin.apt:
+        name: unattended-upgrades
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Enable daily package list updates and unattended upgrades
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+
+    - name: Disable automatic reboots
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/52unattended-upgrades-reboots
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          Unattended-Upgrade::Automatic-Reboot "false";
+
+    - name: Check for Raspberry Pi OS
+      ansible.builtin.stat:
+        path: /etc/rpi-issue
+      register: raspberry_pi_issue
+
+    - name: Allow Raspberry Pi OS package origins
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/52unattended-upgrades-raspberry-pi
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          Unattended-Upgrade::Origins-Pattern {
+            "origin=Raspbian,codename=${distro_codename}";
+            "origin=Raspberry Pi Foundation,codename=${distro_codename}";
+          };
+      when: raspberry_pi_issue.stat.exists
+
+    - name: Enable APT daily timers
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop:
+        - apt-daily.timer
+        - apt-daily-upgrade.timer
