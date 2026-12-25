@@ -2,7 +2,7 @@
 services:
   vikunja:
     container_name: vikunja
-    image: docker.io/vikunja/vikunja:2.8.0
+    image: docker.io/vikunja/vikunja:2.9.1
     restart: unless-stopped
     ports:
       - "127.0.0.1:3456:3456/tcp"
